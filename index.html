@@ -11,7 +11,7 @@ if (!isAutoRfQReady) {
 function formatRfQText() {
  const data = new FormData(form);
  const fields = [['company','บริษัท'],['contact','ผู้ติดต่อ'],['email','อีเมล'],['phone','โทรศัพท์'],['service','บริการ'],['part','ชิ้นงาน'],['qty','จำนวน'],['due','วันที่ต้องการ'],['detail','รายละเอียดงาน']];
- return fields.map(([key,label]) => label+': '+(data.get(key)||'-')).join('\\n');
+ return fields.map(([key,label]) => label+': '+(data.get(key)||'-')).join(String.fromCharCode(10));
 }
 document.getElementById('copy-rfq').addEventListener('click', async () => {
  const status = document.getElementById('rfq-status');
