@@ -15,6 +15,8 @@ try {
    && parsed.pathname === '/functions/v1/submit-rfq'
    && TURNSTILE_SITE_KEY !== 'PASTE_TURNSTILE_SITE_KEY' && !!TURNSTILE_SITE_KEY;
 } catch (_) { configured = false; }
+// Keep one idempotency key across retries until the server confirms success.
+let pendingRequestToken = '';
 const labels = [['company','บริษัท'],['contact','ผู้ติดต่อ'],['email','อีเมล'],['phone','โทรศัพท์'],['service','บริการ'],['part','ชิ้นงาน'],['qty','จำนวน'],['due','วันที่ต้องการ'],['detail','รายละเอียดงาน']];
 const formatRfQText = () => {
  const data = new FormData(form);
@@ -74,11 +76,11 @@ form.addEventListener('submit', async e => {
  submitButton.textContent = 'กำลังส่งข้อมูล...';
  status.textContent = 'กำลังบันทึกคำขอราคา กรุณาอย่าปิดหน้านี้';
  try {
-   const requestId = crypto.randomUUID();
+   if (!pendingRequestToken) pendingRequestToken = crypto.randomUUID();
    const body = Object.fromEntries(data.entries());
    body.qty = String(body.qty || '');
    body.due = String(body.due || '');
-   body.request_token = requestId;
+   body.request_token = pendingRequestToken;
    body.captcha_token = captchaToken;
    const response = await fetch(SUPABASE_ENDPOINT, {
      method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -89,6 +91,7 @@ form.addEventListener('submit', async e => {
    status.textContent = 'รับคำขอราคาแล้ว หมายเลขอ้างอิง: ' + result.id
      + (result.email_status === 'Sent' ? ' (ระบบส่งอีเมลแจ้งเตือนแล้ว)' : ' (ระบบบันทึกข้อมูลแล้ว แต่อีเมลแจ้งเตือนยังไม่ยืนยัน)');
    form.reset();
+   pendingRequestToken = '';
  } catch (err) {
    status.textContent = 'ยังไม่ยืนยันการรับข้อมูล: ' + (err.message || 'ระบบขัดข้อง') + ' กรุณาตรวจสอบก่อนส่งซ้ำ';
  } finally {
