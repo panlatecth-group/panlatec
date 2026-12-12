@@ -1,4 +1,13 @@
-# PanlaTEC V5.0 — Setup and launch checklist
+# PanlaTEC — Website & RFQ
+
+**Current architecture: Supabase (in progress).** GitHub Pages remains the website. The new RFQ backend is in [Supabase setup and deployment guide](SUPABASE-SETUP.md) and `supabase/`. Supabase deployment has **not** been completed; the live form deliberately continues to open Gmail Compose for manual sending until the Supabase Function URL and Cloudflare Turnstile public site key are configured. Never publish Supabase service-role keys or email API keys in this repository.
+
+**Legacy below:** The prior Google Apps Script documentation is retained for reference only. Do **not** deploy Google Apps Script for the new Supabase-based workflow.
+
+---
+
+## Legacy Google Apps Script notes (inactive)
+
 
 **คู่มือภาษาไทย:** [เปิดระบบ RFQ อัตโนมัติทีละขั้นตอน](SETUP-TH.md)
 
