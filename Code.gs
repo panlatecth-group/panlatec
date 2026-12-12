@@ -23,6 +23,19 @@ function checkConfiguration() {
   return {sheet:sh.getName(),recipient:EMAIL,remainingRecipientQuota:quota};
 }
 
+// Manual end-to-end test. Run only after setup and checkConfiguration.
+// Sends ONE test email to the owner and saves ONE clearly labelled test row.
+function testRfQ() {
+  checkConfiguration();
+  const fakeRequest = {parameter:{
+    website:'', company:'PANLATEC SYSTEM TEST', contact:'AUTOMATED TEST',
+    email:EMAIL, phone:'', service:'Basic', part:'TEST-001',
+    qty:'1', due:'', detail:'TEST ONLY - check Gmail + RFQ sheet. No real order.'
+  }};
+  const page = doPost(fakeRequest);
+  Logger.log(page.getContent());
+}
+
 function doPost(e) {
   let id = '';
   try {
