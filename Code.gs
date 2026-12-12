@@ -80,11 +80,32 @@ function doPost(e) {
     } finally {lock.releaseLock();}
     try {
       MailApp.sendEmail({to:EMAIL,subject:'PanlaTEC | '+id,body:FIELDS.map((k,i)=>k+': '+v[i]).join('\n'),replyTo:v[2]});
-    } catch(err) {sh.getRange(row,12).setValue('Failed'); return result('บันทึก RFQ แล้ว แต่แจ้งเตือนอีเมลไม่สำเร็จ: '+id+' กรุณาติดต่อ '+EMAIL);}
+    } catch(err) {
+      try { sh.getRange(row,12).setValue('Failed'); } catch(logError) { console.error('Could not update RFQ email status', logError); }
+      return result('บันทึก RFQ แล้ว แต่แจ้งเตือนอีเมลไม่สำเร็จ: '+id+' กรุณาติดต่อ '+EMAIL);
+    }
     sh.getRange(row,12).setValue('Sent');
     return result('บันทึกคำขอราคาแล้ว และระบบได้ส่งข้อความแจ้งเตือน (โปรดตรวจสอบกล่องจดหมาย): '+id);
   } catch(err) {return result('ระบบขัดข้อง กรุณาติดต่อ '+EMAIL+(id?' หมายเลขอ้างอิง '+id:''));}
 }
 function result(message) {
-  return HtmlService.createHtmlOutput('<meta name="viewport" content="width=device-width,initial-scale=1"><div style="font:18px system-ui;padding:40px;color:#14253b"><h1 style="color:#ed762f">PanlaTEC.</h1><p>'+message+'</p><p>สามารถกลับไปยังเว็บไซต์ด้วยปุ่ม Back ของเบราว์เซอร์</p></div>');
+  // Escape interpolated text to prevent untrusted input becoming HTML.
+  const safe = String(message).replace(/[&<>"']/g, ch => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[ch]));
+  const html = '<!doctype html><html lang="th"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>PanlaTEC | RFQ Status</title>' +
+    '<style>body{margin:0;background:#f2f5f8;color:#14253b;font:16px/1.7 system-ui,sans-serif}' +
+    '.panel{box-sizing:border-box;max-width:650px;margin:8vh auto;background:#fff;border:1px solid #dce4ee;' +
+    'border-radius:12px;padding:36px 28px;box-shadow:0 8px 28px #101d3012}h1{color:#ed762f;margin:0}' +
+    'p{overflow-wrap:anywhere}.btn{display:inline-block;background:#101d30;color:#fff;' +
+    'padding:11px 18px;border-radius:7px;text-decoration:none;font-weight:650}' +
+    '.muted{color:#607080;font-size:14px}@media(max-width:700px){.panel{margin:20px;padding:24px}}</style>' +
+    '</head><body><main class="panel"><h1>PanlaTEC.</h1>' +
+    '<p>ผลการดำเนินการคำขอใบเสนอราคา (RFQ)</p><p role="status"><strong>' + safe + '</strong></p>' +
+    '<p class="muted">โปรดเก็บหมายเลข RFQ ไว้สำหรับการติดตามงาน หากมีหมายเลขแสดงอยู่ด้านบน</p>' +
+    '<a class="btn" href="https://panlatecth-group.github.io/panlatec/#rfq" target="_top" rel="noopener">กลับไปเว็บไซต์ PanlaTEC</a>' +
+    '</main></body></html>';
+  return HtmlService.createHtmlOutput(html).setTitle('PanlaTEC | RFQ Status');
 }
