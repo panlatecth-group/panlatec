@@ -46,3 +46,7 @@ The **RFQ** tab now has 16 columns. Columns A–L are collected or populated by 
 - **P — Internal Notes:** private follow-up notes.
 
 The updated script must be pasted into Google Apps Script and deployed; updating the public GitHub file alone does not change the installed script.
+
+## RFQ Dashboard in the private spreadsheet
+
+A native `Dashboard` sheet now calculates counts and totals from the private `RFQ` tab: all requests, New, Reviewing, Quoted, Won, Lost, Closed, total quoted THB, won quoted THB, follow-ups due/overdue, failed email notifications and won-to-decided conversion rate. It is formula-driven and will update as records arrive or the owner changes quotation statuses in columns M–O. It starts with zeros and no fictional customer records. The Dashboard is **not public** and contains no customer records itself.
