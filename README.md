@@ -7,7 +7,7 @@
 1. Open the existing private **PanlaTEC RFQ Database** spreadsheet in the connected Google account: https://docs.google.com/spreadsheets/d/1NWzrwTRZPBaNMqZ7UG-fHoFw27MdWK6i1plxo0SATpY/edit . The **RFQ** worksheet and its header row have already been created.
 2. Select **Extensions → Apps Script** inside this spreadsheet (the Apps Script must be **bound** to this sheet).
 3. Copy `Code.gs` from this repository into the Apps Script editor. The script uses `SpreadsheetApp.getActiveSpreadsheet()`; no Spreadsheet ID is required.
-4. Save. Select function **setup** and Run. Grant requested Google permissions; verify that the sheet tab **RFQ** has its headings.
+4. Save. Select function **setup** and Run. Grant requested Google permissions; verify that the sheet tab **RFQ** has its headings. Next run **checkConfiguration** (does not send email or create a row). Confirm its execution log reports the RFQ tab, recipient and remaining email quota.
 5. Select **Deploy → New deployment → Web app**. Choose **Execute as: Me** and a supported access level allowing public form submissions (**Anyone**, if available and acceptable). Authorize and copy the **Web app URL ending in `/exec`**.
 6. In the public GitHub repository, edit `index.html` and replace **`PASTE_GOOGLE_APPS_SCRIPT_EXEC_URL`** with that exact URL. Commit the change.
 7. Perform a test using only fictional data. Confirm a new row appears in the private spreadsheet and a notification arrives at **panlatecth@gmail.com**. Check Spam if needed. Check the email status column in the sheet.
@@ -28,4 +28,4 @@ If using GitHub Pages for a permitted demo, open the repository's **Settings →
 - The mail status `Sent` means the email send method completed, **not** that the message reached the recipient's inbox.
 - For complex or safety-critical manufacturing requests, require professional review of specifications.
 
-**Next required step:** owner account authorizes Google Apps Script, shares the deployed **/exec** URL (not any password), and tests form delivery. Until then, the public form button uses a manual Gmail compose workaround only.
+**Next required step:** owner account opens the RFQ spreadsheet, installs the bound Apps Script code and authorizes setup + checkConfiguration; then deploys a Web App and shares the **/exec** URL (not any password) for connecting the site. Test using dummy data only; verify the RFQ row and inbox. Until then, the public form button is manual Gmail compose only. Until then, the public form button uses a manual Gmail compose workaround only.
