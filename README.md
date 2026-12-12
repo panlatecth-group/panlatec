@@ -4,15 +4,14 @@
 
 ## A. Set up Google Sheets and Apps Script
 
-1. Log in to the Google account that will own the RFQ system. Create a private spreadsheet named **PanlaTEC RFQ Database**.
-2. Copy its Spreadsheet ID from the address bar: `https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit`.
-3. Open **Extensions → Apps Script** within that spreadsheet.
-4. Copy `Code.gs` from this repository into the Apps Script editor. Set `SHEET_ID` to the actual ID. Keep this ID out of public website files.
-5. Save. Select function **setup** and Run. Grant requested Google permissions; verify that the sheet tab **RFQ** has its headings.
-6. Select **Deploy → New deployment → Web app**. Choose **Execute as: Me** and a supported access level allowing public form submissions (**Anyone**, if available and acceptable). Authorize and copy the **Web app URL ending in `/exec`**.
-7. In the public GitHub repository, edit `index.html` and replace **`PASTE_GOOGLE_APPS_SCRIPT_EXEC_URL`** with that exact URL. Commit the change.
-8. Perform a test using only fictional data. Confirm a new row appears in the private spreadsheet and a notification arrives at **panlatecth@gmail.com**. Check Spam if needed. Check the email status column in the sheet.
-9. Test invalid data, repeated submissions and mobile layout. Do not advertise working RFQ emails before a successful end-to-end test.
+1. Open the existing private **PanlaTEC RFQ Database** spreadsheet in the connected Google account: https://docs.google.com/spreadsheets/d/1NWzrwTRZPBaNMqZ7UG-fHoFw27MdWK6i1plxo0SATpY/edit . The **RFQ** worksheet and its header row have already been created.
+2. Select **Extensions → Apps Script** inside this spreadsheet (the Apps Script must be **bound** to this sheet).
+3. Copy `Code.gs` from this repository into the Apps Script editor. The script uses `SpreadsheetApp.getActiveSpreadsheet()`; no Spreadsheet ID is required.
+4. Save. Select function **setup** and Run. Grant requested Google permissions; verify that the sheet tab **RFQ** has its headings.
+5. Select **Deploy → New deployment → Web app**. Choose **Execute as: Me** and a supported access level allowing public form submissions (**Anyone**, if available and acceptable). Authorize and copy the **Web app URL ending in `/exec`**.
+6. In the public GitHub repository, edit `index.html` and replace **`PASTE_GOOGLE_APPS_SCRIPT_EXEC_URL`** with that exact URL. Commit the change.
+7. Perform a test using only fictional data. Confirm a new row appears in the private spreadsheet and a notification arrives at **panlatecth@gmail.com**. Check Spam if needed. Check the email status column in the sheet.
+8. Test invalid data, repeated submissions and mobile layout. Do not advertise working RFQ emails before a successful end-to-end test.
 
 ## B. Hosting
 
