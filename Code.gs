@@ -43,8 +43,8 @@ function doPost(e) {
     if (p.website) return result('ไม่สามารถรับคำขอนี้ได้');
     const v = FIELDS.map(k => String(p[k] || '').trim());
     if (v.some(x => x.length > 3000) || !v[0] || !v[1] || !v[8] || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v[2]) || !['Basic','Standard','Premium'].includes(v[4])) return result('ข้อมูลไม่ครบหรือไม่ถูกต้อง กรุณากลับไปตรวจสอบ');
-    if (v[6] && (!/^\\d{1,8}$/.test(v[6]) || Number(v[6]) < 1)) return result('จำนวนชิ้นงานต้องเป็นเลขจำนวนเต็มบวก');
-    if (v[7] && !/^\\d{4}-\\d{2}-\\d{2}$/.test(v[7])) return result('รูปแบบวันที่ไม่ถูกต้อง');
+    if (v[6] && (!/^\d{1,8}$/.test(v[6]) || Number(v[6]) < 1)) return result('จำนวนชิ้นงานต้องเป็นเลขจำนวนเต็มบวก');
+    if (v[7] && !/^\d{4}-\d{2}-\d{2}$/.test(v[7])) return result('รูปแบบวันที่ไม่ถูกต้อง');
     // Short per-email cooldown limits accidental duplicate submissions.
     const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, v[2].toLowerCase());
     const throttleKey = 'rfq_' + digest.map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('').slice(0, 32);
