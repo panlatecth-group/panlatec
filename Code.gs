@@ -43,6 +43,13 @@ function doPost(e) {
     if (p.website) return result('ไม่สามารถรับคำขอนี้ได้');
     const v = FIELDS.map(k => String(p[k] || '').trim());
     if (v.some(x => x.length > 3000) || !v[0] || !v[1] || !v[8] || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v[2]) || !['Basic','Standard','Premium'].includes(v[4])) return result('ข้อมูลไม่ครบหรือไม่ถูกต้อง กรุณากลับไปตรวจสอบ');
+    if (v[6] && (!/^\\d{1,8}$/.test(v[6]) || Number(v[6]) < 1)) return result('จำนวนชิ้นงานต้องเป็นเลขจำนวนเต็มบวก');
+    if (v[7] && !/^\\d{4}-\\d{2}-\\d{2}$/.test(v[7])) return result('รูปแบบวันที่ไม่ถูกต้อง');
+    // Short per-email cooldown limits accidental duplicate submissions.
+    const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, v[2].toLowerCase());
+    const throttleKey = 'rfq_' + digest.map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('').slice(0, 32);
+    const cache = CacheService.getScriptCache();
+    if (cache.get(throttleKey)) return result('กรุณารอ 60 วินาทีก่อนส่งคำขอใหม่');
     const lock = LockService.getScriptLock(); lock.waitLock(10000);
     let sh, row;
     try {
@@ -51,12 +58,13 @@ function doPost(e) {
       id = 'RFQ-' + Utilities.getUuid().slice(0,12).toUpperCase();
       const safe = v.map(x => /^[=+\-@]/.test(x) ? "'"+x : x);
       sh.appendRow([id,new Date(),...safe,'Pending']); row = sh.getLastRow();
+      cache.put(throttleKey, id, 60);
     } finally {lock.releaseLock();}
     try {
       MailApp.sendEmail({to:EMAIL,subject:'PanlaTEC | '+id,body:FIELDS.map((k,i)=>k+': '+v[i]).join('\n'),replyTo:v[2]});
     } catch(err) {sh.getRange(row,12).setValue('Failed'); return result('บันทึก RFQ แล้ว แต่แจ้งเตือนอีเมลไม่สำเร็จ: '+id+' กรุณาติดต่อ '+EMAIL);}
     sh.getRange(row,12).setValue('Sent');
-    return result('รับคำขอแล้ว และส่งแจ้งเตือนแล้ว: '+id);
+    return result('บันทึกคำขอราคาแล้ว และระบบได้ส่งข้อความแจ้งเตือน (โปรดตรวจสอบกล่องจดหมาย): '+id);
   } catch(err) {return result('ระบบขัดข้อง กรุณาติดต่อ '+EMAIL+(id?' หมายเลขอ้างอิง '+id:''));}
 }
 function result(message) {
