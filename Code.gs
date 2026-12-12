@@ -66,10 +66,11 @@ function doPost(e) {
     const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, v[2].toLowerCase());
     const throttleKey = 'rfq_' + digest.map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('').slice(0, 32);
     const cache = CacheService.getScriptCache();
-    if (cache.get(throttleKey)) return result('กรุณารอ 60 วินาทีก่อนส่งคำขอใหม่');
     const lock = LockService.getScriptLock(); lock.waitLock(10000);
     let sh, row;
     try {
+      // Check within the lock, so simultaneous requests cannot create duplicate rows.
+      if (cache.get(throttleKey)) return result('กรุณารอ 60 วินาทีก่อนส่งคำขอใหม่');
       sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('RFQ');
       if (!sh) throw new Error('Please run setup first');
       id = 'RFQ-' + Utilities.getUuid().slice(0,12).toUpperCase();
