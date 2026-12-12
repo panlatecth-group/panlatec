@@ -1,6 +1,6 @@
 # PanlaTEC V5.0 — Setup and launch checklist
 
-**Current state:** The website files are on GitHub, but automatic RFQ delivery is **NOT LIVE** until Google Apps Script is deployed and its `/exec` URL replaces the placeholder in `index.html`. In the meantime, the form provides a **manual email fallback** using a `mailto:` link: it opens the visitor's email application with details prefilled, and the visitor must press Send. Some browsers/devices may have no email application configured. Recipient: **panlatecth@gmail.com**. No actual inbound email delivery has been verified.
+**Current state:** The website files are on GitHub, but automatic RFQ delivery is **NOT LIVE** until Google Apps Script is deployed and its `/exec` URL replaces the placeholder in `index.html`. In the meantime, the form provides a **manual Gmail fallback**: it opens Gmail Compose in the browser with details prefilled. The visitor must be signed in to a Gmail account and **press Send**. No RFQ row is saved by this fallback, and opening Gmail alone does not send or submit a request. Recipient: **panlatecth@gmail.com**. No actual inbound email delivery has been verified.
 
 ## A. Set up Google Sheets and Apps Script
 
@@ -28,4 +28,4 @@ If using GitHub Pages for a permitted demo, open the repository's **Settings →
 - The mail status `Sent` means the email send method completed, **not** that the message reached the recipient's inbox.
 - For complex or safety-critical manufacturing requests, require professional review of specifications.
 
-**Next required step:** owner account authorizes Google Apps Script, shares the deployed **/exec** URL (not any password), and tests form delivery.
+**Next required step:** owner account authorizes Google Apps Script, shares the deployed **/exec** URL (not any password), and tests form delivery. Until then, the public form button uses a manual Gmail compose workaround only.
