@@ -5,6 +5,14 @@
 const form = document.getElementById('form');
 form.addEventListener('submit', e => {
  e.preventDefault(); const status=document.getElementById('rfq-status');
- if(!/^https:\/\/script.google.com\/macros\/s\/[^/]+\/exec$/.test(ENDPOINT)){status.textContent='ระบบยังไม่เปิดรับ RFQ กรุณาส่งรายละเอียดงานไปที่ panlatecth@gmail.com';return;}
+ if(!/^https:\/\/script.google.com\/macros\/s\/[^/]+\/exec$/.test(ENDPOINT)){
+   const data = new FormData(form);
+   const subject = 'PanlaTEC RFQ - '+(data.get('service')||'New inquiry');
+   const fields = [['company','บริษัท'],['contact','ผู้ติดต่อ'],['email','อีเมล'],['phone','โทรศัพท์'],['service','บริการ'],['part','ชิ้นงาน'],['qty','จำนวน'],['due','วันที่ต้องการ'],['detail','รายละเอียดงาน']];
+   const body = fields.map(([key,label]) => label+': '+(data.get(key)||'-')).join('\n');
+   status.textContent='ยังไม่เปิดใช้ระบบส่ง RFQ อัตโนมัติ ระบบจะเปิดโปรแกรมอีเมลเพื่อให้คุณตรวจสอบและกดส่งเอง';
+   window.location.href='mailto:panlatecth@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+   return;
+ }
  form.action=ENDPOINT; status.textContent='กำลังส่งคำขอ กรุณารอหน้าผลลัพธ์จากระบบ'; form.submit();
 });</script></body></html>
