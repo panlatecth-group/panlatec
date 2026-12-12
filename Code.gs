@@ -7,6 +7,22 @@ function setup() {
   const sh = ss.getSheetByName('RFQ') || ss.insertSheet('RFQ');
   if (!sh.getLastRow()) sh.appendRow(['RFQ ID','Received',...FIELDS,'Email status']);
 }
+
+// Run this manually in Apps Script before deployment. It does not send email
+// or create customer records.
+function checkConfiguration() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('Open Apps Script from the PanlaTEC RFQ spreadsheet (Extensions > Apps Script).');
+  const sh = ss.getSheetByName('RFQ');
+  if (!sh) throw new Error('Missing RFQ sheet. Run setup first.');
+  const expected = ['RFQ ID','Received',...FIELDS,'Email status'];
+  const header = sh.getRange(1,1,1,expected.length).getDisplayValues()[0];
+  if (header.some((v,i) => v !== expected[i])) throw new Error('RFQ column headers do not match Code.gs.');
+  const quota = MailApp.getRemainingDailyQuota();
+  Logger.log('Ready: tab RFQ found. Email recipient: ' + EMAIL + '. Remaining email recipient quota: ' + quota);
+  return {sheet:sh.getName(),recipient:EMAIL,remainingRecipientQuota:quota};
+}
+
 function doPost(e) {
   let id = '';
   try {
