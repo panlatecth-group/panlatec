@@ -7,8 +7,14 @@ const form = document.getElementById('form');
 const submitButton = form.querySelector('button[type="submit"]');
 const status = document.getElementById('rfq-status');
 const notice = document.getElementById('rfq-notice');
-const configured = /^https:\\/\\/[a-z0-9-]+\\.supabase\\.co\\/functions\\/v1\\/submit-rfq$/.test(SUPABASE_ENDPOINT)
-  && TURNSTILE_SITE_KEY !== 'PASTE_TURNSTILE_SITE_KEY' && !!TURNSTILE_SITE_KEY;
+let configured = false;
+try {
+ const parsed = new URL(SUPABASE_ENDPOINT);
+ configured = parsed.protocol === 'https:' && parsed.hostname.endsWith('.supabase.co')
+   && parsed.hostname !== '.supabase.co'
+   && parsed.pathname === '/functions/v1/submit-rfq'
+   && TURNSTILE_SITE_KEY !== 'PASTE_TURNSTILE_SITE_KEY' && !!TURNSTILE_SITE_KEY;
+} catch (_) { configured = false; }
 const labels = [['company','บริษัท'],['contact','ผู้ติดต่อ'],['email','อีเมล'],['phone','โทรศัพท์'],['service','บริการ'],['part','ชิ้นงาน'],['qty','จำนวน'],['due','วันที่ต้องการ'],['detail','รายละเอียดงาน']];
 const formatRfQText = () => {
  const data = new FormData(form);
