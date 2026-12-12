@@ -57,7 +57,7 @@ function doPost(e) {
       if (!sh) throw new Error('Please run setup first');
       id = 'RFQ-' + Utilities.getUuid().slice(0,12).toUpperCase();
       const safe = v.map(x => /^[=+\-@]/.test(x) ? "'"+x : x);
-      sh.appendRow([id,new Date(),...safe,'Pending']); row = sh.getLastRow();
+      sh.appendRow([id,new Date(),...safe,'Pending','New']); row = sh.getLastRow();
       cache.put(throttleKey, id, 60);
     } finally {lock.releaseLock();}
     try {
