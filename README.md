@@ -1,6 +1,6 @@
 # PanlaTEC V5.0 — Setup and launch checklist
 
-**Current state:** The website files are on GitHub, but RFQ delivery is **NOT LIVE** until Google Apps Script is deployed and its `/exec` URL replaces the placeholder in `index.html`. Recipient: **panlatecth@gmail.com**. No actual inbound email delivery has been verified.
+**Current state:** The website files are on GitHub, but automatic RFQ delivery is **NOT LIVE** until Google Apps Script is deployed and its `/exec` URL replaces the placeholder in `index.html`. In the meantime, the form provides a **manual email fallback** using a `mailto:` link: it opens the visitor's email application with details prefilled, and the visitor must press Send. Some browsers/devices may have no email application configured. Recipient: **panlatecth@gmail.com**. No actual inbound email delivery has been verified.
 
 ## A. Set up Google Sheets and Apps Script
 
@@ -15,7 +15,7 @@
 
 ## B. Hosting
 
-This repository holds the site source. It does **not** mean the site has been published.
+This repository holds the site source. It does **not** mean the site has been published. The expected GitHub Pages URL could not be verified as live.
 
 If using GitHub Pages for a permitted demo, open the repository's **Settings → Pages → Build and deployment → Deploy from a branch → main → /(root) → Save**, then check the displayed live URL. Verify GitHub Pages' current permitted use and traffic limits; for the live commercial RFQ service choose a host that supports commercial sites.
 
