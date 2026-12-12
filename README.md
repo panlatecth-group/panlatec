@@ -29,3 +29,9 @@ If using GitHub Pages for a permitted demo, open the repository's **Settings →
 - For complex or safety-critical manufacturing requests, require professional review of specifications.
 
 **Next required step:** owner account opens the RFQ spreadsheet, installs the bound Apps Script code and authorizes setup + checkConfiguration; then deploys a Web App and shares the **/exec** URL (not any password) for connecting the site. Test using dummy data only; verify the RFQ row and inbox. Until then, the public form button is manual Gmail compose only. Until then, the public form button uses a manual Gmail compose workaround only.
+
+## RFQ input validation (updated)
+
+The Apps Script checks required company/contact/email/service/details fields, validates optional quantity and date formats, and applies a 60-second per-email cooldown to reduce accidental duplicate requests. This does **not** replace CAPTCHA, abuse monitoring, or server-side rate limits for a public launch.
+
+When pasting the latest Code.gs into the bound Apps Script project, replace the entire previous script, save, then run `setup`, `checkConfiguration`, and optionally the manual `testRfQ` once. Update the Web App deployment to a new version if one has already been deployed.
