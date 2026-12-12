@@ -36,6 +36,23 @@ function testRfQ() {
   Logger.log(page.getContent());
 }
 
+// Public, read-only deployment check. Visiting /exec in a browser never
+// writes a customer row or sends an email. It reports setup readiness only.
+function doGet() {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sh = ss && ss.getSheetByName('RFQ');
+    if (!sh) return result('ระบบ RFQ ยังไม่พร้อม: ไม่พบฐานข้อมูล RFQ');
+    const expected = ['RFQ ID','Received',...FIELDS,'Email status'];
+    const found = sh.getRange(1,1,1,expected.length).getDisplayValues()[0];
+    if (found.some((name,i) => name !== expected[i]))
+      return result('ระบบ RFQ ยังไม่พร้อม: โปรดตรวจสอบหัวตาราง');
+    return result('PanlaTEC RFQ Web App พร้อมรับคำขอราคาในขั้นตอนถัดไป (การเปิดหน้านี้ไม่ได้ส่งข้อมูลหรือทดสอบอีเมล)');
+  } catch (error) {
+    return result('ระบบ RFQ ยังไม่พร้อม: โปรดตรวจสอบการอนุญาตสิทธิ์และการเชื่อมต่อชีต');
+  }
+}
+
 function doPost(e) {
   let id = '';
   try {
