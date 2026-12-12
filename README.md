@@ -1,5 +1,7 @@
 # PanlaTEC V5.0 — Setup and launch checklist
 
+**คู่มือภาษาไทย:** [เปิดระบบ RFQ อัตโนมัติทีละขั้นตอน](SETUP-TH.md)
+
 **Current state:** The website files are on GitHub, but automatic RFQ delivery is **NOT LIVE** until Google Apps Script is deployed and its `/exec` URL replaces the placeholder in `index.html`. In the meantime, the form provides a **manual Gmail fallback**: it opens Gmail Compose in the browser with details prefilled. The visitor must be signed in to a Gmail account and **press Send**. No RFQ row is saved by this fallback, and opening Gmail alone does not send or submit a request. Recipient: **panlatecth@gmail.com**. No actual inbound email delivery has been verified.
 
 ## A. Set up Google Sheets and Apps Script
