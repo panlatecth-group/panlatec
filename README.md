@@ -35,3 +35,14 @@ If using GitHub Pages for a permitted demo, open the repository's **Settings →
 The Apps Script checks required company/contact/email/service/details fields, validates optional quantity and date formats, and applies a 60-second per-email cooldown to reduce accidental duplicate requests. This does **not** replace CAPTCHA, abuse monitoring, or server-side rate limits for a public launch.
 
 When pasting the latest Code.gs into the bound Apps Script project, replace the entire previous script, save, then run `setup`, `checkConfiguration`, and optionally the manual `testRfQ` once. Update the Web App deployment to a new version if one has already been deployed.
+
+## Quotation follow-up columns in the private RFQ Google Sheet
+
+The **RFQ** tab now has 16 columns. Columns A–L are collected or populated by the RFQ script. Columns M–P are for manual quote tracking:
+
+- **M — Quotation Status:** New / Reviewing / Quoted / Won / Lost / Closed (dropdown). New requests are marked `New` by the latest `Code.gs`.
+- **N — Quoted Amount (THB):** amount quoted, entered by PanlaTEC staff.
+- **O — Follow-up Date:** date to follow up.
+- **P — Internal Notes:** private follow-up notes.
+
+The updated script must be pasted into Google Apps Script and deployed; updating the public GitHub file alone does not change the installed script.
