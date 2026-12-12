@@ -53,7 +53,7 @@ Deno.serve(async (req: Request) => {
   const service = val(body.service, 30), due = val(body.due, 10), qty = val(body.qty, 8);
   const token = val(body.request_token, 36), captcha = val(body.captcha_token, 4096);
   if (!company || company.length > 200 || !contact || contact.length > 200
-      || !email || email.length > 320 || !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)
+      || !email || email.length > 320 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
       || !detail || detail.length > 3000 || !['Basic','Standard','Premium'].includes(service)
       || phone.length > 60 || part.length > 300
       || (qty && (!/^\d{1,8}$/.test(qty) || Number(qty) < 1))
