@@ -84,8 +84,14 @@ function doPost(e) {
       try { sh.getRange(row,12).setValue('Failed'); } catch(logError) { console.error('Could not update RFQ email status', logError); }
       return result('บันทึก RFQ แล้ว แต่แจ้งเตือนอีเมลไม่สำเร็จ: '+id+' กรุณาติดต่อ '+EMAIL);
     }
-    sh.getRange(row,12).setValue('Sent');
-    return result('บันทึกคำขอราคาแล้ว และระบบได้ส่งข้อความแจ้งเตือน (โปรดตรวจสอบกล่องจดหมาย): '+id);
+    // The email has been accepted by MailApp. A sheet status-update error
+    // must not mislead the customer into submitting the same RFQ again.
+    try {
+      sh.getRange(row,12).setValue('Sent');
+    } catch (statusError) {
+      console.error('RFQ saved and email sent, but status update failed', statusError);
+    }
+    return result('บันทึกคำขอราคาแล้ว เลขอ้างอิง '+id+' ระบบได้ส่งอีเมลแจ้งเตือนแล้ว (การจัดส่งถึงกล่องจดหมายขึ้นกับระบบอีเมล)');
   } catch(err) {return result('ระบบขัดข้อง กรุณาติดต่อ '+EMAIL+(id?' หมายเลขอ้างอิง '+id:''));}
 }
 function result(message) {
