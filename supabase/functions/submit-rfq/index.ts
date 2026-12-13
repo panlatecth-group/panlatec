@@ -2,7 +2,7 @@
 // Deploy with JWT verification OFF because customers do not sign in.
 // Configure TURNSTILE_SECRET in Edge Function Secrets before publishing.
 // Keep SUPABASE_SERVICE_ROLE_KEY / RESEND_API_KEY strictly server-side.
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient } from 'npm:@supabase/supabase-js@2.57.0';
 
 const ORIGIN = 'https://panlatecth-group.github.io';
 const TO_EMAIL = 'panlatecth@gmail.com';
