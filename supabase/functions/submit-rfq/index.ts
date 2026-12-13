@@ -63,18 +63,21 @@ Deno.serve(async (req: Request) => {
 
   const turnstileSecret = Deno.env.get('TURNSTILE_SECRET');
   const sbUrl = Deno.env.get('SUPABASE_URL');
+  // Prefer the legacy JWT service-role key while it is available. The Supabase
+  // JS client can send that JWT as Authorization when calling the REST API.
+  // New sb_secret_* keys must only be used with the apikey header; they are NOT JWTs.
   let serverKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  // The newer Supabase key format is available as a JSON map of named keys.
-  // Prefer it when present; never return or log a secret.
-  const secretKeys = Deno.env.get('SUPABASE_SECRET_KEYS');
-  if (secretKeys) {
-    try {
-      const parsed = JSON.parse(secretKeys);
-      if (typeof parsed.default === 'string' && parsed.default.startsWith('sb_secret_')) {
-        serverKey = parsed.default;
-      }
-    } catch (_) {
-      console.error('Invalid secret key environment configuration');
+  let useSecretHeader = false;
+  if (!serverKey) {
+    const secretKeys = Deno.env.get('SUPABASE_SECRET_KEYS');
+    if (secretKeys) {
+      try {
+        const parsed = JSON.parse(secretKeys);
+        if (typeof parsed.default === 'string' && parsed.default.startsWith('sb_secret_')) {
+          serverKey = parsed.default;
+          useSecretHeader = true;
+        }
+      } catch (_) { console.error('Invalid secret key environment configuration'); }
     }
   }
   if (!turnstileSecret || !sbUrl || !serverKey) {
@@ -92,7 +95,17 @@ Deno.serve(async (req: Request) => {
       return reply({ ok: false, error: 'การยืนยันความปลอดภัยไม่สำเร็จ กรุณาลองใหม่' }, 403);
   } catch (_) { return reply({ ok: false, error: 'ระบบยืนยันความปลอดภัยขัดข้อง' }, 503); }
 
-  const db = createClient(sbUrl, serverKey, { auth: { autoRefreshToken: false, persistSession: false } });
+  const db = createClient(sbUrl, serverKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+    ...(useSecretHeader ? {
+      global: { fetch: (input: RequestInfo | URL, init?: RequestInit) => {
+        const headers = new Headers(init?.headers);
+        headers.set('apikey', serverKey!);
+        headers.delete('Authorization');
+        return fetch(input, { ...init, headers });
+      } }
+    } : {})
+  });
   const record = { request_token: token, company, contact, email, phone, service, part,
     qty: qty ? Number(qty) : null, due: due || null, detail };
   const { data, error } = await db.from('rfq_requests').insert(record).select('id').single();
