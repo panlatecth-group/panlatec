@@ -1,6 +1,7 @@
 # PanlaTEC — Website & RFQ
 
-**Current architecture: Supabase (in progress).** GitHub Pages remains the website. The new RFQ backend is in [Supabase setup and deployment guide](SUPABASE-SETUP.md) and `supabase/`. Supabase deployment has **not** been completed; the live form deliberately continues to open Gmail Compose for manual sending until the Supabase Function URL and Cloudflare Turnstile public site key are configured. Never publish Supabase service-role keys or email API keys in this repository.
+**Current architecture: Supabase.** The PanlaTEC Supabase project and private RFQ table are created, and the `submit-rfq` Edge Function is deployed (v2). GitHub Pages serves the website. **Automatic RFQ intake is not yet live** until the owner adds the Cloudflare Turnstile secret in Supabase and supplies its public site key for the HTML form. Resend email notifications additionally require verified sender domain + credentials. The form intentionally continues to open Gmail Compose for manual sending until these settings are complete. Follow [live deployment steps](SUPABASE-SETUP.md). Never publish server-only credentials.
+
 
 **Legacy below:** The prior Google Apps Script documentation is retained for reference only. Do **not** deploy Google Apps Script for the new Supabase-based workflow.
 
