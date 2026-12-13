@@ -75,7 +75,8 @@ Deno.serve(async (req: Request) => {
       body: new URLSearchParams({ secret: turnstileSecret, response: captcha }),
     });
     const verdict = await verification.json();
-    if (!verification.ok || !verdict.success) return reply({ ok: false, error: 'การยืนยันความปลอดภัยไม่สำเร็จ กรุณาลองใหม่' }, 403);
+    if (!verification.ok || !verdict.success || verdict.hostname !== 'panlatecth-group.github.io')
+      return reply({ ok: false, error: 'การยืนยันความปลอดภัยไม่สำเร็จ กรุณาลองใหม่' }, 403);
   } catch (_) { return reply({ ok: false, error: 'ระบบยืนยันความปลอดภัยขัดข้อง' }, 503); }
 
   const db = createClient(sbUrl, serverKey, { auth: { autoRefreshToken: false, persistSession: false } });
