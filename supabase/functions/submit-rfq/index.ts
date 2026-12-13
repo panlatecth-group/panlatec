@@ -63,7 +63,20 @@ Deno.serve(async (req: Request) => {
 
   const turnstileSecret = Deno.env.get('TURNSTILE_SECRET');
   const sbUrl = Deno.env.get('SUPABASE_URL');
-  const serverKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  let serverKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  // The newer Supabase key format is available as a JSON map of named keys.
+  // Prefer it when present; never return or log a secret.
+  const secretKeys = Deno.env.get('SUPABASE_SECRET_KEYS');
+  if (secretKeys) {
+    try {
+      const parsed = JSON.parse(secretKeys);
+      if (typeof parsed.default === 'string' && parsed.default.startsWith('sb_secret_')) {
+        serverKey = parsed.default;
+      }
+    } catch (_) {
+      console.error('Invalid secret key environment configuration');
+    }
+  }
   if (!turnstileSecret || !sbUrl || !serverKey) {
     console.error('Required server configuration missing');
     return reply({ ok: false, error: 'ระบบยังไม่พร้อมใช้งาน' }, 503);
